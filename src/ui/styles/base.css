@@ -1,0 +1,224 @@
+@import './tokens.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--sk-bg);
+  color: var(--sk-text);
+  font-family: var(--sk-font);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--sk-info);
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sk-border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sk-brand);
+  outline-offset: 1px;
+}
+
+.sk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--sk-border);
+  background: var(--sk-surface-2);
+  color: var(--sk-text);
+  white-space: nowrap;
+  transition:
+    background 0.12s var(--sk-ease-standard),
+    border-color 0.12s var(--sk-ease-standard),
+    transform 0.12s var(--sk-ease-standard);
+}
+
+.sk-btn:hover {
+  background: var(--sk-surface-3);
+}
+
+.sk-btn:active {
+  transform: translateY(1px);
+}
+
+.sk-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sk-btn.primary {
+  background: var(--sk-brand);
+  border-color: transparent;
+  color: #1a0e06;
+  font-weight: 600;
+}
+
+.sk-btn.primary:hover {
+  background: var(--sk-brand-hover);
+}
+
+.sk-btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--sk-text-2);
+}
+
+.sk-btn.ghost:hover {
+  background: var(--sk-surface-2);
+  color: var(--sk-text);
+}
+
+.sk-btn.danger {
+  color: var(--sk-danger);
+  border-color: rgba(255, 77, 94, 0.35);
+  background: rgba(255, 77, 94, 0.08);
+}
+
+.sk-btn.danger:hover {
+  background: rgba(255, 77, 94, 0.16);
+}
+
+.sk-btn.small {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.sk-btn.wide {
+  width: 100%;
+}
+
+.sk-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--sk-border);
+  background: var(--sk-surface-2);
+  color: var(--sk-text);
+  transition: border-color 0.12s var(--sk-ease-standard);
+}
+
+.sk-input::placeholder {
+  color: var(--sk-text-3);
+}
+
+.sk-input:focus {
+  outline: none;
+  border-color: var(--sk-brand);
+}
+
+.sk-select {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid var(--sk-border);
+  background: var(--sk-surface-2);
+  color: var(--sk-text);
+}
+
+.sk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--sk-surface-3);
+  color: var(--sk-text-2);
+}
+
+.sk-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.sk-dot.running {
+  background: var(--sk-success);
+  box-shadow: 0 0 6px rgba(53, 208, 127, 0.6);
+}
+
+.sk-dot.enabled {
+  background: transparent;
+  border: 1px solid var(--sk-info);
+}
+
+.sk-dot.disabled {
+  background: var(--sk-text-3);
+}
+
+.sk-dot.error {
+  background: var(--sk-danger);
+}
+
+.sk-card {
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-l);
+  box-shadow: var(--sk-shadow-1);
+}
+
+.sk-muted {
+  color: var(--sk-text-2);
+}
+
+.sk-mono {
+  font-family: var(--sk-font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

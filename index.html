@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SkyMonkey · 即时反馈用户脚本管理器</title>
+<meta name="description" content="SkyMonkey（窜天猴）是一款基于 Manifest V3 的轻量用户脚本管理器：100% 自研内核、无 eval、保存即热重载、页面内即时启停，支持备份、WebDAV 同步与冲突检测。" />
+<link rel="icon" type="image/png" href="data:image/png;base64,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" />
+<script>
+  try {
+    if (localStorage.getItem('sk-docs-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    if (localStorage.getItem('sk-docs-lang') === 'en') document.documentElement.setAttribute('lang', 'en');
+  } catch (e) { /* ignore */ }
+</script>
+<style>
+  /* ============================================================
+     设计变量
+     ============================================================ */
+  :root {
+    --brand: #FF6B2C;
+    --brand-dark: #e2541a;
+    --brand-soft: #fff1ea;
+    --brand-line: #ffd9c7;
+    /* 与扩展图标 icons/icon-normal-128.png 完全一致（内嵌保证离线单文件可用） */
+    --brand-icon: url("data:image/png;base64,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");
+    --ink: #161226;
+    --ink-2: #2c2444;
+    --muted: #6b6480;
+    --muted-2: #918aa8;
+    --line: #ece7f6;
+    --bg: #ffffff;
+    --bg-soft: #faf7ff;
+    --surface: #ffffff;
+    --surface-2: #f6f2fd;
+    --green: #12a06a;
+    --green-soft: #e7f8f0;
+    --yellow: #f5b301;
+    --radius-l: 22px;
+    --radius-m: 14px;
+    --radius-s: 9px;
+    --shadow-s: 0 1px 2px rgba(30, 18, 60, .06), 0 4px 14px rgba(30, 18, 60, .05);
+    --shadow-m: 0 10px 30px rgba(30, 18, 60, .08), 0 2px 8px rgba(30, 18, 60, .05);
+    --shadow-l: 0 30px 70px rgba(30, 18, 60, .16), 0 8px 24px rgba(30, 18, 60, .07);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+            "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Consolas, monospace;
+  }
+
+  html[data-theme="dark"] {
+    --brand: #ff7b40;
+    --brand-dark: #ff9a66;
+    --brand-soft: #2a1a14;
+    --brand-line: #4a2a1c;
+    --ink: #f6f3ff;
+    --ink-2: #d9d2ee;
+    --muted: #a79fc2;
+    --muted-2: #8b83a8;
+    --line: #2c2444;
+    --bg: #120f1c;
+    --bg-soft: #181328;
+    --surface: #1b1529;
+    --surface-2: #231b34;
+    --green: #34c98d;
+    --green-soft: #14301f;
+    --shadow-s: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 14px rgba(0, 0, 0, .3);
+    --shadow-m: 0 10px 30px rgba(0, 0, 0, .45), 0 2px 8px rgba(0, 0, 0, .3);
+    --shadow-l: 0 30px 70px rgba(0, 0, 0, .55), 0 8px 24px rgba(0, 0, 0, .35);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background .25s, color .25s;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ============================================================
+     导航
+     ============================================================ */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .nav.is-scrolled {
+    border-bottom-color: var(--line);
+    box-shadow: 0 6px 20px rgba(30, 18, 60, .05);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 68px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -.2px;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--brand-icon) center / contain no-repeat;
+    display: block;
+    flex: none;
+    filter: drop-shadow(0 6px 14px rgba(15, 8, 35, .22));
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 14px;
+  }
+  .nav-links a {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background .2s, color .2s;
+  }
+  .nav-links a:hover { background: var(--brand-soft); color: var(--brand-dark); }
+  .nav-cta {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* 语言切换 */
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 38px;
+    padding: 2px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .lang-btn {
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 7px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 10px;
+    cursor: pointer;
+    transition: background .18s, color .18s, box-shadow .18s;
+  }
+  .lang-btn:hover { color: var(--brand-dark); }
+  .lang-btn[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--brand-dark);
+    box-shadow: 0 1px 3px rgba(30, 18, 60, .14);
+  }
+
+  /* 主题切换 */
+  .theme-btn {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    cursor: pointer;
+    transition: background .18s, color .18s, border-color .18s;
+  }
+  .theme-btn:hover { color: var(--brand-dark); border-color: var(--brand-line); }
+  .theme-btn svg { width: 17px; height: 17px; }
+  .theme-btn .ico-sun { display: none; }
+  html[data-theme="dark"] .theme-btn .ico-sun { display: block; }
+  html[data-theme="dark"] .theme-btn .ico-moon { display: none; }
+
+  /* 按钮 */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .18s, box-shadow .18s, background .18s, border-color .18s;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, #ff8a52, #f45f1d);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(244, 95, 29, .3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(244, 95, 29, .36); }
+  .btn-ghost {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink-2);
+    box-shadow: var(--shadow-s);
+  }
+  .btn-ghost:hover { border-color: var(--brand-line); color: var(--brand-dark); transform: translateY(-2px); }
+  .btn-sm { height: 38px; padding: 0 16px; font-size: 14px; border-radius: 9px; }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero {
+    position: relative;
+    padding: 72px 0 92px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    width: 720px;
+    height: 720px;
+    right: -220px;
+    top: -280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 107, 44, .16), rgba(255, 107, 44, 0) 62%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 560px;
+    height: 560px;
+    left: -260px;
+    bottom: -320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 92, 255, .12), rgba(124, 92, 255, 0) 62%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    gap: 54px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    color: var(--brand-dark);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .2px;
+  }
+  .hero-badge .dot { font-size: 11px; }
+  .hero h1 {
+    margin: 20px 0 16px;
+    font-size: clamp(34px, 4.6vw, 54px);
+    line-height: 1.16;
+    letter-spacing: -1.4px;
+    font-weight: 800;
+  }
+  .grad-text {
+    background: linear-gradient(100deg, #ff8a52 0%, #f45f1d 48%, #c2410c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    margin: 0 0 26px;
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+  }
+  .hero-sub kbd {
+    font-family: var(--mono);
+    font-size: .86em;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 26px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-meta i {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--green); display: inline-block;
+  }
+
+  /* Hero 右侧工作台模拟 */
+  .stage { position: relative; }
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: 24px -18px -26px 12px;
+    border-radius: 32px;
+    background: linear-gradient(140deg, rgba(255, 107, 44, .16), rgba(124, 92, 255, .14));
+    filter: blur(36px);
+    z-index: 0;
+  }
+  .browser {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-l);
+    overflow: hidden;
+    animation: float 7s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 12px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .browser-bar .dots { display: flex; gap: 5px; }
+  .browser-bar .dots i {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #dfe6f0; display: block;
+  }
+  .browser-bar .dots i:nth-child(1) { background: #ffbdb6; }
+  .browser-bar .dots i:nth-child(2) { background: #ffe0a3; }
+  .browser-bar .dots i:nth-child(3) { background: #b6e8c8; }
+  .urlbar {
+    flex: 1;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 10.5px;
+    color: var(--muted-2);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 5px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .urlbar svg { flex: none; }
+  .browser-body {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    min-height: 322px;
+  }
+  .mock-rail {
+    background: var(--surface-2);
+    border-right: 1px solid var(--line);
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .mock-rail .logo {
+    width: 24px; height: 24px;
+    background: var(--brand-icon) center / contain no-repeat;
+    margin-bottom: 6px;
+  }
+  .mock-rail i {
+    width: 20px; height: 20px; border-radius: 6px;
+    background: transparent;
+    display: block;
+  }
+  .mock-rail i.on { background: var(--brand-soft); border: 1px solid var(--brand-line); }
+  .mock-rail i.dim { background: var(--line); opacity: .5; }
+  .mock-main { padding: 14px 16px 18px; min-width: 0; }
+  .mock-crumbs {
+    font-size: 10px;
+    color: var(--muted-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mock-crumbs b { color: var(--ink); font-weight: 700; }
+  .mock-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 10px;
+  }
+  .mock-chip {
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    font-size: 9px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .mock-chip.on { border-color: var(--brand-line); background: var(--brand-soft); color: var(--brand-dark); }
+  .mock-search {
+    flex: 1;
+    min-width: 0;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    font-size: 9px;
+    color: var(--muted-2);
+    margin-left: 2px;
+  }
+  .mock-table {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .mock-thead, .mock-row {
+    display: grid;
+    grid-template-columns: 1.7fr .7fr 1fr .9fr;
+    gap: 6px;
+    align-items: center;
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+  .mock-thead {
+    background: var(--surface-2);
+    color: var(--muted-2);
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .mock-row { border-bottom: 1px solid var(--line); color: var(--muted); }
+  .mock-row:last-child { border-bottom: 0; }
+  .mock-row .name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .mock-row .name em {
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    display: grid; place-items: center;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-style: normal;
+    font-size: 8px;
+    font-weight: 800;
+    flex: none;
+  }
+  .mock-row .name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mock-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 16px;
+    padding: 0 6px;
+    border-radius: 5px;
+    font-size: 8.5px;
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid transparent;
+  }
+  .mock-pill.off { background: var(--surface-2); color: var(--muted-2); border-color: var(--line); }
+  .mock-switch {
+    width: 22px; height: 12px;
+    border-radius: 999px;
+    background: var(--brand);
+    position: relative;
+    justify-self: end;
+  }
+  .mock-switch::after {
+    content: "";
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    top: 2px; right: 2px;
+  }
+  .mock-switch.off { background: var(--line); }
+  .mock-switch.off::after { right: auto; left: 2px; }
+
+  /* 悬浮弹窗模拟 */
+  .mini-popup {
+    position: absolute;
+    right: -22px;
+    bottom: -30px;
+    z-index: 3;
+    width: 228px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-l);
+    padding: 12px;
+    animation: float 6.4s ease-in-out infinite;
+    animation-delay: .5s;
+  }
+  .mini-popup .mp-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .mini-popup .mp-head .mp-logo {
+    width: 16px; height: 16px;
+    background: var(--brand-icon) center / contain no-repeat;
+    flex: none;
+  }
+  .mini-popup .mp-head span { margin-left: auto; font-size: 8.5px; color: var(--muted-2); font-weight: 500; }
+  .mp-search {
+    margin: 9px 0 7px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-size: 8.5px;
+    color: var(--muted-2);
+    display: flex;
+    align-items: center;
+    padding: 0 7px;
+  }
+  .mp-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 8px;
+    color: var(--muted);
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mp-status b { color: var(--brand-dark); font-weight: 700; }
+  .mp-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    font-size: 8.5px;
+    color: var(--ink-2);
+  }
+  .mp-item + .mp-item { border-top: 1px dashed var(--line); }
+  .mp-item .dot {
+    width: 14px; height: 14px;
+    border-radius: 4px;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    flex: none;
+  }
+  .mp-item small {
+    display: block;
+    font-size: 7.5px;
+    color: var(--muted-2);
+    line-height: 1.3;
+  }
+  .mp-item .sw {
+    margin-left: auto;
+    width: 18px; height: 10px;
+    border-radius: 999px;
+    background: var(--brand);
+    position: relative;
+    flex: none;
+  }
+  .mp-item .sw::after {
+    content: "";
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    top: 2px; right: 2px;
+  }
+
+  /* 点火提示 */
+  .ignite-chip {
+    position: absolute;
+    z-index: 4;
+    top: -14px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-m);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-2);
+    animation: float 5.6s ease-in-out infinite;
+    animation-delay: .2s;
+  }
+  .ignite-chip .spark {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 10px var(--brand);
+  }
+  .ignite-chip b { color: var(--brand-dark); }
+
+  /* ============================================================
+     指标条
+     ============================================================ */
+  .stats {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-soft);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 26px 24px;
+  }
+  .stat { text-align: center; }
+  .stat b {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+    color: var(--ink);
+  }
+  .stat b em { font-style: normal; color: var(--brand); }
+  .stat span { font-size: 15px; }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  /* ============================================================
+     区块通用
+     ============================================================ */
+  .block { padding: 86px 0; }
+  .block-soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .sec-head { max-width: 680px; margin-bottom: 42px; }
+  .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--brand-dark);
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    border-radius: 999px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+  .sec-head h2 {
+    margin: 0 0 12px;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.28;
+    letter-spacing: -.7px;
+    font-weight: 800;
+  }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  /* ============================================================
+     功能卡片
+     ============================================================ */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: 22px 20px 20px;
+    box-shadow: var(--shadow-s);
+    transition: transform .22s, box-shadow .22s, border-color .22s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-m); border-color: var(--brand-line); }
+  .card-ico {
+    width: 40px; height: 40px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    color: var(--brand-dark);
+    margin-bottom: 14px;
+  }
+  .card-ico svg { width: 19px; height: 19px; }
+  .card h3 {
+    margin: 0 0 7px;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -.2px;
+  }
+  .card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.72; }
+
+  /* ============================================================
+     即时反馈
+     ============================================================ */
+  .fx-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 54px;
+    align-items: center;
+  }
+  .fx-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 14px; }
+  .fx-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .fx-list .tick {
+    flex: none;
+    width: 20px; height: 20px;
+    margin-top: 2px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    color: var(--brand-dark);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .fx-list b { color: var(--ink); }
+  .fx-visual {
+    position: relative;
+    min-height: 400px;
+    display: grid;
+    place-items: center;
+  }
+  .fx-visual::before {
+    content: "";
+    position: absolute;
+    inset: 18px 8% 18px 8%;
+    border-radius: 30px;
+    background: linear-gradient(150deg, rgba(255, 107, 44, .14), rgba(124, 92, 255, .12));
+    filter: blur(30px);
+  }
+  .page-mock {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-l);
+    overflow: hidden;
+  }
+  .page-mock .pm-bar {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 10px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .page-mock .pm-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+  .page-mock .pm-bar .addr {
+    margin-left: 6px;
+    flex: 1;
+    height: 16px;
+    border-radius: 5px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .page-mock .pm-body { padding: 26px 20px 30px; }
+  .pm-line { height: 9px; border-radius: 5px; background: var(--surface-2); margin-bottom: 10px; }
+  .pm-line.w1 { width: 62%; }
+  .pm-line.w2 { width: 88%; }
+  .pm-line.w3 { width: 74%; }
+  .pm-line.w4 { width: 48%; }
+  .pm-block {
+    height: 82px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--surface-2), transparent);
+    border: 1px dashed var(--line);
+    margin: 16px 0;
+  }
+  .page-panel {
+    position: absolute;
+    z-index: 3;
+    top: -18px;
+    right: -10px;
+    width: 194px;
+    border-radius: 13px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-l);
+    padding: 12px;
+    animation: float 6.2s ease-in-out infinite;
+  }
+  .pp-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .pp-count {
+    font-size: 9px;
+    color: var(--muted-2);
+    margin: 4px 0 9px;
+  }
+  .pp-count b { color: var(--brand-dark); }
+  .pp-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 0;
+    font-size: 9px;
+    color: var(--ink-2);
+    border-top: 1px dashed var(--line);
+  }
+  .pp-row .sq {
+    width: 15px; height: 15px;
+    border-radius: 4px;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    flex: none;
+  }
+  .pp-row .sw {
+    margin-left: auto;
+    width: 19px; height: 11px;
+    border-radius: 999px;
+    background: var(--brand);
+    position: relative;
+    flex: none;
+  }
+  .pp-row .sw::after {
+    content: "";
+    position: absolute;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    top: 2px; right: 2px;
+  }
+  .pp-row .sw.off { background: var(--line); }
+  .pp-row .sw.off::after { left: 2px; right: auto; }
+  .burst {
+    position: absolute;
+    z-index: 2;
+    left: 14%;
+    top: 18%;
+    width: 78px; height: 78px;
+    pointer-events: none;
+  }
+  .burst i {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--brand);
+    animation: spark 2.4s ease-out infinite;
+  }
+  .burst i:nth-child(2) { animation-delay: .18s; background: #ffd54f; }
+  .burst i:nth-child(3) { animation-delay: .34s; background: #ff4d79; }
+  .burst i:nth-child(4) { animation-delay: .5s; background: #63b4f7; }
+  .burst i:nth-child(5) { animation-delay: .66s; background: var(--brand); }
+  .burst i:nth-child(6) { animation-delay: .82s; background: #ffd54f; }
+  @keyframes spark {
+    0% { transform: translate(-50%, -50%) scale(.5); opacity: 0; }
+    18% { opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx, 30px)), calc(-50% + var(--dy, -30px))) scale(1); opacity: 0; }
+  }
+  .burst i:nth-child(1) { --dx: 34px; --dy: -30px; }
+  .burst i:nth-child(2) { --dx: -36px; --dy: -26px; }
+  .burst i:nth-child(3) { --dx: 38px; --dy: 18px; }
+  .burst i:nth-child(4) { --dx: -30px; --dy: 28px; }
+  .burst i:nth-child(5) { --dx: 8px; --dy: -42px; }
+  .burst i:nth-child(6) { --dx: -6px; --dy: 40px; }
+
+  /* ============================================================
+     工作流
+     ============================================================ */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .step {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: 24px 20px 20px;
+    box-shadow: var(--shadow-s);
+  }
+  .step .num {
+    display: inline-grid;
+    place-items: center;
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #ff8a52, #f45f1d);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    box-shadow: 0 6px 14px rgba(244, 95, 29, .28);
+    margin-bottom: 14px;
+  }
+  .step h3 { margin: 0 0 7px; font-size: 15px; font-weight: 700; }
+  .step p { margin: 0; font-size: 13px; color: var(--muted); }
+  .step::after {
+    content: "";
+    position: absolute;
+    top: 38px;
+    right: -12px;
+    width: 6px; height: 6px;
+    border-top: 2px solid var(--line);
+    border-right: 2px solid var(--line);
+    transform: rotate(45deg);
+  }
+  .step:last-child::after { display: none; }
+
+  /* ============================================================
+     内核
+     ============================================================ */
+  .kernel-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .kcard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: 20px 18px;
+    box-shadow: var(--shadow-s);
+  }
+  .kcard .kico {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    color: var(--brand-dark);
+    margin-bottom: 12px;
+  }
+  .kcard .kico svg { width: 17px; height: 17px; }
+  .kcard h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; }
+  .kcard p { margin: 0; font-size: 13px; color: var(--muted); }
+  .kernel-note {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border-radius: 11px;
+    background: var(--surface);
+    border: 1px dashed var(--brand-line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .kernel-note b { color: var(--brand-dark); }
+  .kernel-note svg { flex: none; color: var(--brand-dark); }
+
+  /* ============================================================
+     安装
+     ============================================================ */
+  .install-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .install-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+  .install-steps li {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-s);
+  }
+  .install-steps .n {
+    flex: none;
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    display: grid; place-items: center;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    color: var(--brand-dark);
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .install-steps h3 { margin: 0 0 3px; font-size: 14.5px; font-weight: 700; }
+  .install-steps p { margin: 0; font-size: 13px; color: var(--muted); }
+  .install-steps code, .install-note code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    word-break: break-all;
+  }
+  .code-card {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #161226;
+    border: 1px solid #2c2444;
+    box-shadow: var(--shadow-l);
+  }
+  .code-card .cc-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-bottom: 1px solid #2c2444;
+    background: #1b1529;
+  }
+  .code-card .cc-bar i { width: 8px; height: 8px; border-radius: 50%; background: #4a3f66; }
+  .code-card .cc-bar span { margin-left: auto; font-size: 10.5px; color: #8b83a8; font-family: var(--mono); }
+  .code-card pre {
+    margin: 0;
+    padding: 18px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.95;
+    color: #e9e4fb;
+    overflow-x: auto;
+  }
+  .code-card .c-dim { color: #7d7498; }
+  .code-card .c-orange { color: #ff9a66; }
+  .code-card .c-green { color: #7ddba8; }
+  .code-card .cc-link {
+    color: #7ddba8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .code-card .cc-link:hover { color: #a8ecc6; }
+  .install-note {
+    margin-top: 18px;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ============================================================
+     FAQ
+     ============================================================ */
+  .faq { max-width: 820px; margin: 0 auto; }
+  .faq details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0 18px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-s);
+    transition: border-color .2s;
+  }
+  .faq details[open] { border-color: var(--brand-line); }
+  .faq summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 15px 26px 15px 0;
+    position: relative;
+    color: var(--ink);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted-2);
+    font-size: 18px;
+    font-weight: 400;
+    transition: transform .2s, color .2s;
+  }
+  .faq details[open] summary::after { content: "−"; color: var(--brand-dark); }
+  .faq details p {
+    margin: 0;
+    padding: 0 0 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ============================================================
+     CTA
+     ============================================================ */
+  .cta { padding: 20px 0 90px; }
+  .cta-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-l);
+    background: linear-gradient(135deg, #1c1430, #161226 62%);
+    border: 1px solid #2c2444;
+    padding: 52px 32px;
+    text-align: center;
+    box-shadow: var(--shadow-l);
+  }
+  .cta-card::before {
+    content: "";
+    position: absolute;
+    width: 420px; height: 420px;
+    right: -120px; top: -180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 107, 44, .34), transparent 65%);
+  }
+  .cta-card::after {
+    content: "";
+    position: absolute;
+    width: 360px; height: 360px;
+    left: -140px; bottom: -200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 92, 255, .26), transparent 65%);
+  }
+  .cta-card > * { position: relative; z-index: 1; }
+  .cta-card h2 {
+    margin: 0 0 12px;
+    color: #f7f4ff;
+    font-size: clamp(24px, 3.2vw, 32px);
+    letter-spacing: -.6px;
+    font-weight: 800;
+  }
+  .cta-card p { margin: 0 auto 26px; max-width: 520px; color: #b9b1d6; font-size: 14.5px; }
+  .cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  .cta-card .btn-ghost {
+    background: rgba(255, 255, 255, .06);
+    border-color: rgba(255, 255, 255, .16);
+    color: #f0ecfa;
+    box-shadow: none;
+  }
+  .cta-card .btn-ghost:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+
+  /* ============================================================
+     页脚
+     ============================================================ */
+  footer {
+    border-top: 1px solid var(--line);
+    background: var(--bg-soft);
+    padding: 34px 0;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .foot .brand { font-size: 15px; color: var(--ink); }
+  .foot .brand-mark { width: 26px; height: 26px; }
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot-links a:hover { color: var(--brand-dark); }
+
+  /* ============================================================
+     动效
+     ============================================================ */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ============================================================
+     响应式
+     ============================================================ */
+  @media (max-width: 1020px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 46px; }
+    .hero { padding-top: 54px; }
+    .hero-sub { max-width: none; }
+    .stage { max-width: 620px; margin: 0 auto; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .fx-grid { grid-template-columns: 1fr; gap: 42px; }
+    .fx-visual { min-height: 360px; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .step::after { display: none; }
+    .kernel-grid { grid-template-columns: repeat(2, 1fr); }
+    .install-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 20px 8px; padding: 24px; }
+    .block { padding: 68px 0; }
+  }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px; }
+    .hero { padding: 44px 0 66px; }
+    .hero h1 { letter-spacing: -1px; }
+    .cards { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .kernel-grid { grid-template-columns: 1fr; }
+    .browser-body { grid-template-columns: 1fr; min-height: 0; }
+    .mock-rail { display: none; }
+    .mini-popup { position: relative; right: auto; bottom: auto; width: 100%; margin-top: 14px; animation: none; }
+    .ignite-chip { right: 4px; }
+    .page-panel { position: relative; top: auto; right: auto; margin: 16px auto 0; width: 100%; max-width: 280px; animation: none; }
+    .fx-visual { min-height: 0; display: block; padding-top: 10px; }
+    .burst { display: none; }
+    .cta-card { padding: 40px 22px; }
+    .foot { justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ 导航 ============================ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>SkyMonkey</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features" data-i18n="nav.features">功能概览</a>
+      <a href="#fx" data-i18n="nav.fx">即时反馈</a>
+      <a href="#how" data-i18n="nav.how">使用步骤</a>
+      <a href="#kernel" data-i18n="nav.kernel">工作原理</a>
+      <a href="#install" data-i18n="nav.install">安装步骤</a>
+      <a href="#faq" data-i18n="nav.faq">常见问题</a>
+    </nav>
+
+    <div class="nav-cta">
+      <div class="lang" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-lang="zh" aria-pressed="true">中</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="theme-btn" type="button" id="theme-toggle" aria-label="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="#install" data-i18n="nav.cta">安装步骤</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-badge"><span class="dot">✦</span><span id="hero-version">v1.0.0</span></span>
+      <h1>
+        <span data-i18n="hero.h1a">网页体验，</span><br />
+        <span class="grad-text" data-i18n="hero.h1b">随心调整</span>
+      </h1>
+      <p class="hero-sub" data-i18n="hero.sub">
+        SkyMonkey（窜天猴）是一款轻量用户脚本管理器，能够帮你管理网页自定义脚本，随心调整网页浏览体验。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#features" data-i18n="hero.cta1">了解功能</a>
+        <a class="btn btn-ghost" href="#install" data-i18n="hero.cta2">安装步骤</a>
+      </div>
+      <div class="hero-meta">
+        <span><i></i><span data-i18n="hero.m1">4 种注入动画</span></span>
+        <span><i></i><span data-i18n="hero.m2">保存即热重载</span></span>
+        <span><i></i><span data-i18n="hero.m3">数据默认本地</span></span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="ignite-chip"><span class="spark"></span><span data-i18n="hero.ignite">本页点火</span> <b>2</b></div>
+
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <div class="urlbar">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            chrome-extension://skymonkey/ui/dashboard.html
+          </div>
+        </div>
+        <div class="browser-body">
+          <div class="mock-rail">
+            <span class="logo" aria-hidden="true"></span>
+            <i class="on"></i>
+            <i></i>
+            <i class="dim"></i>
+            <i class="dim"></i>
+          </div>
+          <div class="mock-main">
+            <div class="mock-crumbs">
+              <span>SkyMonkey</span><span>/</span><span data-i18n="mock.crumb1">脚本管理</span><span>/</span><b data-i18n="mock.crumb2">脚本列表</b>
+            </div>
+            <div class="mock-toolbar">
+              <span class="mock-chip on" data-i18n="mock.all">全部状态</span>
+              <div class="mock-search" data-i18n="mock.search">搜索名称 / 描述 / 作者 / 站点 / 标签</div>
+              <span class="mock-chip" data-i18n="mock.new">新建</span>
+            </div>
+            <div class="mock-table">
+              <div class="mock-thead">
+                <span data-i18n="mock.colName">脚本</span>
+                <span data-i18n="mock.colVer">版本</span>
+                <span data-i18n="mock.colState">启用状态</span>
+                <span data-i18n="mock.colOps">操作</span>
+              </div>
+              <div class="mock-row">
+                <span class="name"><em>SF</em><span>SkyMonkey Firework Demo</span></span>
+                <span>v1.0.0</span>
+                <span><span class="mock-pill" data-i18n="mock.enabled">已启用</span></span>
+                <span class="mock-switch"></span>
+              </div>
+              <div class="mock-row">
+                <span class="name"><em>RG</em><span data-i18n="mock.demo2">阅读增强</span></span>
+                <span>v2.3.1</span>
+                <span><span class="mock-pill" data-i18n="mock.enabled">已启用</span></span>
+                <span class="mock-switch"></span>
+              </div>
+              <div class="mock-row">
+                <span class="name"><em>DT</em><span data-i18n="mock.demo3">深色主题</span></span>
+                <span>v0.9.4</span>
+                <span><span class="mock-pill off" data-i18n="mock.disabled">已禁用</span></span>
+                <span class="mock-switch off"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-popup">
+        <div class="mp-head">
+          <span class="mp-logo" aria-hidden="true"></span>
+          SkyMonkey
+          <span data-i18n="mock.popupSettings">设置</span>
+        </div>
+        <div class="mp-search" data-i18n="mock.search">搜索名称 / 描述 / 作者 / 站点 / 标签</div>
+        <div class="mp-status">
+          <span data-i18n="mock.loaded">已加载</span> <b>2</b>
+          <span data-i18n="mock.activeHere">本页生效</span> <b>2</b>
+        </div>
+        <div class="mp-item">
+          <span class="dot"></span>
+          <span>Firework Demo<small data-i18n="mock.matched">本页匹配</small></span>
+          <span class="sw"></span>
+        </div>
+        <div class="mp-item">
+          <span class="dot"></span>
+          <span data-i18n="mock.demo2">阅读增强<small data-i18n="mock.matched">本页匹配</small></span>
+          <span class="sw"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 指标 ============================ -->
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b><em>4</em> <span data-i18n="stats.unitStyle">种</span></b><span data-i18n="stats.style">注入动画</span></div>
+    <div class="stat"><b><em>9</em> <span data-i18n="stats.unitFeature">项</span></b><span data-i18n="stats.feature">管理能力</span></div>
+    <div class="stat"><b><em>2</em> <span data-i18n="stats.unitLang">种</span></b><span data-i18n="stats.lang">界面语言</span></div>
+  </div>
+</div>
+
+<!-- ============================ 功能 ============================ -->
+<section class="block" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="features.eyebrow">核心能力</span>
+      <h2 data-i18n="features.h2">从安装到调试，一条链路走完</h2>
+      <p data-i18n="features.p">脚本管理、编辑器、热重载、备份同步与内核诊断，全部内置，不依赖任何第三方注入框架。</p>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f1.t">脚本管理</h3>
+        <p data-i18n="f1.d">列表与卡片双视图，按名称、版本、更新时间排序；支持标签筛选、搜索、批量启用与禁用。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18l-5-6 5-6M15 6l5 6-5 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f2.t">专业编辑器</h3>
+        <p data-i18n="f2.d">内置 CodeMirror 6，元数据表单可视化编辑，@match 规则示例浮层可一键复制，草稿自动暂存。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l0-8Z" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f3.t">保存即生效</h3>
+        <p data-i18n="f3.d">保存后自动同步注册并热重载匹配页面；启用脚本可即时注入，无需刷新即可验证。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f4.t">页面点火浮层</h3>
+        <p data-i18n="f4.d">网页右上角显示本页生效脚本数，就地启停；关闭时自动刷新页面，确保脚本真正移除。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3c3.2 1.8 5.5 5 5.5 9.2 0 3-1.4 5.6-3.3 7.3l-2.2-2.6-2.2 2.6c-1.9-1.7-3.3-4.3-3.3-7.3C6.5 8 8.8 4.8 12 3Z" stroke-linejoin="round"/><circle cx="12" cy="10" r="1.8"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f5.t">注入动画</h3>
+        <p data-i18n="f5.d">窜天猴、圆环、爱心、星星四种造型，可随时开关或切换，点火发生在真实网页画布上。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="2.2"/><circle cx="4.5" cy="6" r="1.8"/><circle cx="19.5" cy="6" r="1.8"/><circle cx="12" cy="20" r="1.8"/>
+            <path d="M10.3 10.6 6 7.3M13.7 10.6l4.3-3.3M12 14.2V18" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f6.t">冲突雷达</h3>
+        <p data-i18n="f6.d">编辑或安装时自动比对 @match 与 @include 规则，提前提示与其他脚本的匹配重叠。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z" stroke-linejoin="round"/><path d="m4 8.5 8 4.5 8-4.5M12 13v7" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f7.t">备份与回收站</h3>
+        <p data-i18n="f7.d">一键导出脚本与配置，支持导入备份或单个 .user.js；删除进入回收站，可随时恢复或彻底清理。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 8.5a3.75 3.75 0 0 1 .75 7.42" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 12v7M12 19l-2.5-2.5M12 19l2.5-2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f8.t">WebDAV 同步</h3>
+        <p data-i18n="f8.d">用自己的网盘同步脚本，支持立即同步、冲突检测与同步报告，多设备保持一致。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 5h16M4 12h10M4 19h7" stroke-linecap="round"/>
+            <circle cx="18" cy="17" r="3"/><path d="M18 15.5v1.7l1.2.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 data-i18n="f9.t">日志与诊断</h3>
+        <p data-i18n="f9.d">记录安装、保存、注入等关键动作；内核诊断查看用户脚本权限状态与同步结果。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 即时反馈 ============================ -->
+<section class="block block-soft" id="fx">
+  <div class="wrap">
+    <div class="fx-grid">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="fx.eyebrow">即时反馈</span>
+        <h2 data-i18n="fx.h2" style="font-size:clamp(25px,3vw,34px);margin:0 0 12px;letter-spacing:-.7px">每一个开关，都有回响</h2>
+        <p style="margin:0;color:var(--muted);font-size:15.5px" data-i18n="fx.p">
+          SkyMonkey 把抽象的执行状态变成看得见的反馈：脚本是否在本页生效、刚保存的改动是否跑到页面里，一眼就能确认。
+        </p>
+        <ul class="fx-list">
+          <li><span class="tick">✓</span><span><b data-i18n="fx.l1t">热重载</b><span data-i18n="fx.l1d">：保存脚本后自动重载匹配页面，改动立刻可验证。</span></span></li>
+          <li><span class="tick">✓</span><span><b data-i18n="fx.l2t">热启用</b><span data-i18n="fx.l2d">：开启脚本时直接注入当前已打开的页面，省去手动刷新。</span></span></li>
+          <li><span class="tick">✓</span><span><b data-i18n="fx.l3t">一致撤销</b><span data-i18n="fx.l3d">：禁用脚本时刷新匹配页面，避免残留代码继续运行。</span></span></li>
+          <li><span class="tick">✓</span><span><b data-i18n="fx.l4t">点火动画</b><span data-i18n="fx.l4d">：用四种造型标记一次注入，让「已生效」不再靠猜。</span></span></li>
+        </ul>
+      </div>
+
+      <div class="fx-visual reveal">
+        <div class="burst"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="page-mock">
+          <div class="pm-bar"><i></i><i></i><i></i><span class="addr"></span></div>
+          <div class="pm-body">
+            <div class="pm-line w1"></div>
+            <div class="pm-line w2"></div>
+            <div class="pm-line w3"></div>
+            <div class="pm-block"></div>
+            <div class="pm-line w4"></div>
+            <div class="pm-line w3"></div>
+          </div>
+        </div>
+        <div class="page-panel">
+          <div class="pp-head"><span class="spark" style="width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 8px var(--brand);display:inline-block"></span><span data-i18n="fx.panelTitle">本页脚本</span></div>
+          <div class="pp-count"><span data-i18n="fx.panelOn">已启用</span> <b>2</b> · <span data-i18n="fx.panelTotal">共 3 个</span></div>
+          <div class="pp-row"><span class="sq"></span><span>Firework Demo</span><span class="sw"></span></div>
+          <div class="pp-row"><span class="sq"></span><span data-i18n="mock.demo2">阅读增强</span><span class="sw"></span></div>
+          <div class="pp-row"><span class="sq"></span><span data-i18n="mock.demo3">深色主题</span><span class="sw off"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 工作流 ============================ -->
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow" data-i18n="how.eyebrow">使用步骤</span>
+      <h2 data-i18n="how.h2">四步走完一次脚本迭代</h2>
+      <p data-i18n="how.p">从安装扩展到页面内验证，不需要切换到别的工具。</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="num">1</span>
+        <h3 data-i18n="how.s1t">安装扩展</h3>
+        <p data-i18n="how.s1d">从 GitCode Releases 下载 CRX 安装包，拖入 chrome://extensions 完成安装。</p>
+      </div>
+      <div class="step reveal">
+        <span class="num">2</span>
+        <h3 data-i18n="how.s2t">导入或新建</h3>
+        <p data-i18n="how.s2d">导入 .user.js、粘贴源码，或直接从内置示例开始改。</p>
+      </div>
+      <div class="step reveal">
+        <span class="num">3</span>
+        <h3 data-i18n="how.s3t">编辑并保存</h3>
+        <p data-i18n="how.s3d">可视化元数据表单加代码编辑器，保存后自动热重载匹配页面。</p>
+      </div>
+      <div class="step reveal">
+        <span class="num">4</span>
+        <h3 data-i18n="how.s4t">页面内启停</h3>
+        <p data-i18n="how.s4d">在网页右上角浮层直接开关脚本，状态即时可见。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 内核 ============================ -->
+<section class="block block-soft" id="kernel">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="kernel.eyebrow">工作原理</span>
+      <h2 data-i18n="kernel.h2">自研内核，克制地运行</h2>
+      <p data-i18n="kernel.p">不借助第三方注入框架，把脚本的注册、注入与存储控制权留在扩展内部。</p>
+    </div>
+    <div class="kernel-grid">
+      <div class="kcard reveal">
+        <div class="kico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v5c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V7l-8-4Z" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 data-i18n="k1.t">零动态执行</h3>
+        <p data-i18n="k1.d">不使用 eval、new Function，用户代码仅通过 chrome.userScripts 执行。</p>
+      </div>
+      <div class="kcard reveal">
+        <div class="kico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v10H4z" stroke-linejoin="round"/><path d="M8 12h4M16 10v4" stroke-linecap="round"/></svg>
+        </div>
+        <h3 data-i18n="k2.t">MV3 原生</h3>
+        <p data-i18n="k2.d">Service Worker 统一调度注册、注入与同步，专注现代 Chromium 的稳定行为。</p>
+      </div>
+      <div class="kcard reveal">
+        <div class="kico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>
+        </div>
+        <h3 data-i18n="k3.t">权限最小化</h3>
+        <p data-i18n="k3.d">只申请脚本运行所需的权限；脚本与设置默认保存在浏览器本地。</p>
+      </div>
+      <div class="kcard reveal">
+        <div class="kico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V6M4 18h16" stroke-linecap="round"/><path d="m7 14 3.5-4 3 2.5L18 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 data-i18n="k4.t">可观测</h3>
+        <p data-i18n="k4.d">运行日志与内核诊断记录关键动作，出问题时先看到证据。</p>
+      </div>
+    </div>
+    <div class="kernel-note reveal">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1" stroke-linecap="round"/></svg>
+      <span><b>Chrome 120+</b> <span data-i18n="kernel.note">或同版本 Chromium 内核浏览器；暂不提供 Firefox / Safari 版本。</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 安装 ============================ -->
+<section class="block" id="install">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="install.eyebrow">安装步骤</span>
+      <h2 data-i18n="install.h2">三步安装，开始点火</h2>
+      <p data-i18n="install.p">从发布页下载最新 CRX 安装包，拖入浏览器即可完成安装。</p>
+    </div>
+
+    <div class="install-grid">
+      <ol class="install-steps reveal">
+        <li>
+          <span class="n">1</span>
+          <div>
+            <h3 data-i18n="install.s1t">下载安装包</h3>
+            <p><span data-i18n="install.s1d1">前往 GitCode Releases 下载最新</span> <code>.crx</code> <span data-i18n="install.s1d2">安装包，也可通过项目的更新接口获取最新版本。</span></p>
+          </div>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <div>
+            <h3 data-i18n="install.s2t">打开扩展管理</h3>
+            <p><span data-i18n="install.s2d1">访问</span> <code>chrome://extensions</code><span data-i18n="install.s2d2">，在右上角开启「开发者模式」。</span></p>
+          </div>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <div>
+            <h3 data-i18n="install.s3t">拖入安装</h3>
+            <p><span data-i18n="install.s3d1">将下载的</span> <code>.crx</code> <span data-i18n="install.s3d2">文件拖入扩展页面完成安装；首次使用请在扩展详情中允许用户脚本。</span></p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="code-card reveal">
+        <div class="cc-bar"><i></i><i></i><i></i><span>GitCode Releases</span></div>
+        <pre><span class="c-dim" data-i18n="install.cardLatest"># 最新安装包</span>
+SkyMonkey <span id="release-version">v1.0.0</span>
+
+<span class="c-dim" data-i18n="install.cardDownload"># 下载地址</span>
+<a class="cc-link" id="release-link" href="https://gitcode.com/qq_23994787/SkyMonkey/releases/" target="_blank" rel="noopener">gitcode.com/qq_23994787/SkyMonkey/releases</a></pre>
+      </div>
+    </div>
+
+    <p class="install-note reveal" data-i18n="install.note">已安装旧版本时，下载新包重新拖入即可升级，脚本与设置会保留。</p>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="block block-soft" id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow" data-i18n="faq.eyebrow">常见问题</span>
+      <h2 data-i18n="faq.h2">你可能想先确认的事</h2>
+    </div>
+
+    <div class="faq reveal">
+      <details open>
+        <summary data-i18n="q1.q">和 Tampermonkey 有什么不同？</summary>
+        <p data-i18n="q1.a">SkyMonkey 使用 100% 自研内核，聚焦热重载、页面内即时启停与本地数据管理；同样支持标准 UserScript 元数据，可直接导入现有的 .user.js 文件。</p>
+      </details>
+      <details>
+        <summary data-i18n="q2.q">为什么需要手动允许「用户脚本」？</summary>
+        <p data-i18n="q2.a">Chrome 要求扩展在 chrome://extensions 的详情页中开启「允许用户脚本」，否则无法向页面注入代码。SkyMonkey 会在权限未开启时给出明确提示。</p>
+      </details>
+      <details>
+        <summary data-i18n="q3.q">禁用脚本为什么要刷新页面？</summary>
+        <p data-i18n="q3.a">已经注入的代码无法从页面安全撤回，因此禁用时会刷新匹配页面；而启用支持热注入，不需要刷新。</p>
+      </details>
+      <details>
+        <summary data-i18n="q4.q">脚本数据会被上传吗？</summary>
+        <p data-i18n="q4.a">不会。脚本与设置默认只保存在浏览器本地；WebDAV 同步需要你自行填写服务器地址，数据直接在你的设备与网盘之间传输。</p>
+      </details>
+      <details>
+        <summary data-i18n="q5.q">支持哪些浏览器？</summary>
+        <p data-i18n="q5.a">仅支持 Chromium 120 及以上版本（Chrome、Edge 等），不支持 Firefox 与 Safari。</p>
+      </details>
+      <details>
+        <summary data-i18n="q6.q">如何更新扩展？</summary>
+        <p data-i18n="q6.a">重新构建后，在 chrome://extensions 中点击扩展卡片上的刷新按钮即可；扩展版本号统一取自 package.json。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CTA ============================ -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-card reveal">
+      <h2 data-i18n="cta.h2">把脚本管理，做成看得见的反馈</h2>
+      <p data-i18n="cta.p">自研内核 · 无 eval · 保存即热重载 · 四种注入动画</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="#features" data-i18n="cta.b1">查看功能</a>
+        <a class="btn btn-ghost" href="#install" data-i18n="cta.b2">安装步骤</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 页脚 ============================ -->
+<footer>
+  <div class="wrap foot">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>SkyMonkey</span>
+    </div>
+    <div class="foot-links">
+      <a href="#features" data-i18n="nav.features">功能概览</a>
+      <a href="#kernel" data-i18n="nav.kernel">工作原理</a>
+      <a href="#install" data-i18n="nav.install">安装步骤</a>
+      <a href="#faq" data-i18n="nav.faq">常见问题</a>
+    </div>
+    <div><span data-i18n="foot.copy">© 2026 SkyMonkey · 当前版本 v1.0.0</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var I18N = {
+    zh: {
+      'meta.title': 'SkyMonkey · 即时反馈用户脚本管理器',
+      'meta.desc': 'SkyMonkey（窜天猴）是一款基于 Manifest V3 的轻量用户脚本管理器：100% 自研内核、无 eval、保存即热重载、页面内即时启停，支持备份、WebDAV 同步与冲突检测。',
+      'nav.features': '功能概览',
+      'nav.fx': '即时反馈',
+      'nav.how': '使用步骤',
+      'nav.kernel': '工作原理',
+      'nav.install': '安装步骤',
+      'nav.faq': '常见问题',
+      'nav.cta': '安装步骤',
+      'hero.h1a': '网页体验，',
+      'hero.h1b': '随心调整',
+      'hero.sub': 'SkyMonkey（窜天猴）是一款轻量用户脚本管理器，能够帮你管理网页自定义脚本，随心调整网页浏览体验。',
+      'hero.cta1': '了解功能',
+      'hero.cta2': '安装步骤',
+      'hero.m1': '4 种注入动画',
+      'hero.m2': '保存即热重载',
+      'hero.m3': '数据默认本地',
+      'hero.ignite': '本页点火',
+      'mock.crumb1': '脚本管理',
+      'mock.crumb2': '脚本列表',
+      'mock.all': '全部状态',
+      'mock.search': '搜索名称 / 描述 / 作者 / 站点 / 标签',
+      'mock.new': '新建',
+      'mock.colName': '脚本',
+      'mock.colVer': '版本',
+      'mock.colState': '启用状态',
+      'mock.colOps': '操作',
+      'mock.enabled': '已启用',
+      'mock.disabled': '已禁用',
+      'mock.demo2': '阅读增强',
+      'mock.demo3': '深色主题',
+      'mock.popupSettings': '设置',
+      'mock.loaded': '已加载',
+      'mock.activeHere': '本页生效',
+      'mock.matched': '本页匹配',
+      'stats.unitStyle': '种',
+      'stats.style': '注入动画',
+      'stats.unitFeature': '项',
+      'stats.feature': '管理能力',
+      'stats.unitLang': '种',
+      'stats.lang': '界面语言',
+      'features.eyebrow': '核心能力',
+      'features.h2': '从安装到调试，一条链路走完',
+      'features.p': '脚本管理、编辑器、热重载、备份同步与内核诊断，全部内置，不依赖任何第三方注入框架。',
+      'f1.t': '脚本管理',
+      'f1.d': '列表与卡片双视图，按名称、版本、更新时间排序；支持标签筛选、搜索、批量启用与禁用。',
+      'f2.t': '专业编辑器',
+      'f2.d': '内置 CodeMirror 6，元数据表单可视化编辑，@match 规则示例浮层可一键复制，草稿自动暂存。',
+      'f3.t': '保存即生效',
+      'f3.d': '保存后自动同步注册并热重载匹配页面；启用脚本可即时注入，无需刷新即可验证。',
+      'f4.t': '页面点火浮层',
+      'f4.d': '网页右上角显示本页生效脚本数，就地启停；关闭时自动刷新页面，确保脚本真正移除。',
+      'f5.t': '注入动画',
+      'f5.d': '窜天猴、圆环、爱心、星星四种造型，可随时开关或切换，点火发生在真实网页画布上。',
+      'f6.t': '冲突雷达',
+      'f6.d': '编辑或安装时自动比对 @match 与 @include 规则，提前提示与其他脚本的匹配重叠。',
+      'f7.t': '备份与回收站',
+      'f7.d': '一键导出脚本与配置，支持导入备份或单个 .user.js；删除进入回收站，可随时恢复或彻底清理。',
+      'f8.t': 'WebDAV 同步',
+      'f8.d': '用自己的网盘同步脚本，支持立即同步、冲突检测与同步报告，多设备保持一致。',
+      'f9.t': '日志与诊断',
+      'f9.d': '记录安装、保存、注入等关键动作；内核诊断查看用户脚本权限状态与同步结果。',
+      'fx.eyebrow': '即时反馈',
+      'fx.h2': '每一个开关，都有回响',
+      'fx.p': 'SkyMonkey 把抽象的执行状态变成看得见的反馈：脚本是否在本页生效、刚保存的改动是否跑到页面里，一眼就能确认。',
+      'fx.l1t': '热重载',
+      'fx.l1d': '：保存脚本后自动重载匹配页面，改动立刻可验证。',
+      'fx.l2t': '热启用',
+      'fx.l2d': '：开启脚本时直接注入当前已打开的页面，省去手动刷新。',
+      'fx.l3t': '一致撤销',
+      'fx.l3d': '：禁用脚本时刷新匹配页面，避免残留代码继续运行。',
+      'fx.l4t': '点火动画',
+      'fx.l4d': '：用四种造型标记一次注入，让「已生效」不再靠猜。',
+      'fx.panelTitle': '本页脚本',
+      'fx.panelOn': '已启用',
+      'fx.panelTotal': '共 3 个',
+      'how.eyebrow': '使用步骤',
+      'how.h2': '四步走完一次脚本迭代',
+      'how.p': '从安装扩展到页面内验证，不需要切换到别的工具。',
+      'how.s1t': '安装扩展',
+      'how.s1d': '从 GitCode Releases 下载 CRX 安装包，拖入 chrome://extensions 完成安装。',
+      'how.s2t': '导入或新建',
+      'how.s2d': '导入 .user.js、粘贴源码，或直接从内置示例开始改。',
+      'how.s3t': '编辑并保存',
+      'how.s3d': '可视化元数据表单加代码编辑器，保存后自动热重载匹配页面。',
+      'how.s4t': '页面内启停',
+      'how.s4d': '在网页右上角浮层直接开关脚本，状态即时可见。',
+      'kernel.eyebrow': '工作原理',
+      'kernel.h2': '自研内核，克制地运行',
+      'kernel.p': '不借助第三方注入框架，把脚本的注册、注入与存储控制权留在扩展内部。',
+      'k1.t': '零动态执行',
+      'k1.d': '不使用 eval、new Function，用户代码仅通过 chrome.userScripts 执行。',
+      'k2.t': 'MV3 原生',
+      'k2.d': 'Service Worker 统一调度注册、注入与同步，专注现代 Chromium 的稳定行为。',
+      'k3.t': '权限最小化',
+      'k3.d': '只申请脚本运行所需的权限；脚本与设置默认保存在浏览器本地。',
+      'k4.t': '可观测',
+      'k4.d': '运行日志与内核诊断记录关键动作，出问题时先看到证据。',
+      'kernel.note': '或同版本 Chromium 内核浏览器；暂不提供 Firefox / Safari 版本。',
+      'install.eyebrow': '安装步骤',
+      'install.h2': '三步安装，开始点火',
+      'install.p': '从发布页下载最新 CRX 安装包，拖入浏览器即可完成安装。',
+      'install.s1t': '下载安装包',
+      'install.s1d1': '前往 GitCode Releases 下载最新',
+      'install.s1d2': '安装包，也可通过项目的更新接口获取最新版本。',
+      'install.s2t': '打开扩展管理',
+      'install.s2d1': '访问',
+      'install.s2d2': '，在右上角开启「开发者模式」。',
+      'install.s3t': '拖入安装',
+      'install.s3d1': '将下载的',
+      'install.s3d2': '文件拖入扩展页面完成安装；首次使用请在扩展详情中允许用户脚本。',
+      'install.note': '已安装旧版本时，下载新包重新拖入即可升级，脚本与设置会保留。',
+      'install.cardLatest': '# 最新安装包',
+      'install.cardDownload': '# 下载地址',
+      'faq.eyebrow': '常见问题',
+      'faq.h2': '你可能想先确认的事',
+      'q1.q': '和 Tampermonkey 有什么不同？',
+      'q1.a': 'SkyMonkey 使用 100% 自研内核，聚焦热重载、页面内即时启停与本地数据管理；同样支持标准 UserScript 元数据，可直接导入现有的 .user.js 文件。',
+      'q2.q': '为什么需要手动允许「用户脚本」？',
+      'q2.a': 'Chrome 要求扩展在 chrome://extensions 的详情页中开启「允许用户脚本」，否则无法向页面注入代码。SkyMonkey 会在权限未开启时给出明确提示。',
+      'q3.q': '禁用脚本为什么要刷新页面？',
+      'q3.a': '已经注入的代码无法从页面安全撤回，因此禁用时会刷新匹配页面；而启用支持热注入，不需要刷新。',
+      'q4.q': '脚本数据会被上传吗？',
+      'q4.a': '不会。脚本与设置默认只保存在浏览器本地；WebDAV 同步需要你自行填写服务器地址，数据直接在你的设备与网盘之间传输。',
+      'q5.q': '支持哪些浏览器？',
+      'q5.a': '仅支持 Chromium 120 及以上版本（Chrome、Edge 等），不支持 Firefox 与 Safari。',
+      'q6.q': '如何更新扩展？',
+      'q6.a': '下载并覆盖安装新版本后，在 chrome://extensions 中点击扩展卡片上的刷新按钮即可；扩展版本号统一取自 package.json。',
+      'cta.h2': '把脚本管理，做成看得见的反馈',
+      'cta.p': '自研内核 · 无 eval · 保存即热重载 · 四种注入动画',
+      'cta.b1': '查看功能',
+      'cta.b2': '安装步骤',
+      'foot.copy': '© 2026 SkyMonkey · 当前版本 v{ver}'
+    },
+    en: {
+      'meta.title': 'SkyMonkey · Instant-feedback userscript manager',
+      'meta.desc': 'SkyMonkey is a lightweight Manifest V3 userscript manager: a 100% in-house kernel, no eval, hot reload on save, and instant per-page toggles — with backup, WebDAV sync and conflict detection.',
+      'nav.features': 'Features',
+      'nav.fx': 'Feedback',
+      'nav.how': 'Steps',
+      'nav.kernel': 'How it works',
+      'nav.install': 'Install steps',
+      'nav.faq': 'FAQ',
+      'nav.cta': 'Get started',
+      'hero.h1a': 'Web pages,',
+      'hero.h1b': 'tuned your way',
+      'hero.sub': 'SkyMonkey is a lightweight userscript manager that helps you manage custom web scripts and shape your browsing experience however you like.',
+      'hero.cta1': 'Explore features',
+      'hero.cta2': 'Install guide',
+      'hero.m1': '4 injection effects',
+      'hero.m2': 'Hot reload on save',
+      'hero.m3': 'Local-first data',
+      'hero.ignite': 'Ignited here',
+      'mock.crumb1': 'Scripts',
+      'mock.crumb2': 'All scripts',
+      'mock.all': 'All states',
+      'mock.search': 'Search name / description / author / site / tag',
+      'mock.new': 'New',
+      'mock.colName': 'Script',
+      'mock.colVer': 'Version',
+      'mock.colState': 'Status',
+      'mock.colOps': 'Actions',
+      'mock.enabled': 'Enabled',
+      'mock.disabled': 'Disabled',
+      'mock.demo2': 'Reader Plus',
+      'mock.demo3': 'Dark Theme',
+      'mock.popupSettings': 'Settings',
+      'mock.loaded': 'Loaded',
+      'mock.activeHere': 'Active here',
+      'mock.matched': 'Matched on this page',
+      'stats.unitStyle': '',
+      'stats.style': 'injection effects',
+      'stats.unitFeature': '',
+      'stats.feature': 'built-in capabilities',
+      'stats.unitLang': '',
+      'stats.lang': 'languages',
+      'features.eyebrow': 'Core capabilities',
+      'features.h2': 'One pipeline, from install to debug',
+      'features.p': 'Script management, editor, hot reload, backup, sync and kernel diagnostics — all built in, with no third-party injection framework.',
+      'f1.t': 'Script management',
+      'f1.d': 'List and card views with sorting by name, version or update time, plus tags, search and batch enable/disable.',
+      'f2.t': 'Pro editor',
+      'f2.d': 'CodeMirror 6, a visual metadata form, a copyable @match rule helper, and automatic drafts.',
+      'f3.t': 'Instant apply',
+      'f3.d': 'Saving syncs registrations and hot reloads matching pages; enabling injects into open pages without a refresh.',
+      'f4.t': 'Ignition overlay',
+      'f4.d': 'A top-right overlay shows the active script count for this page and lets you toggle scripts in place.',
+      'f5.t': 'Injection effects',
+      'f5.d': 'Rocket, ring, heart and star styles — switch or disable anytime. Ignition renders on the real page canvas.',
+      'f6.t': 'Conflict radar',
+      'f6.d': 'Compares @match and @include rules before saving to warn about overlaps with other scripts.',
+      'f7.t': 'Backup & trash',
+      'f7.d': 'Export all scripts and settings, import a backup or a single .user.js; deleted scripts stay restorable.',
+      'f8.t': 'WebDAV sync',
+      'f8.d': 'Sync scripts through your own cloud drive with immediate sync, conflict checks and reports.',
+      'f9.t': 'Logs & diagnostics',
+      'f9.d': 'Records installs, saves and injections; diagnostics show permission state and sync results.',
+      'fx.eyebrow': 'Instant feedback',
+      'fx.h2': 'Every switch leaves a trace',
+      'fx.p': 'SkyMonkey turns execution state into visible feedback — whether a script is active here, and whether your last save reached the page.',
+      'fx.l1t': 'Hot reload',
+      'fx.l1d': ': matching pages reload automatically after a save, so changes are verifiable at once.',
+      'fx.l2t': 'Hot enable',
+      'fx.l2d': ': enabling injects into already-open pages, no manual refresh needed.',
+      'fx.l3t': 'Consistent undo',
+      'fx.l3d': ': disabling reloads matching pages so injected code cannot linger.',
+      'fx.l4t': 'Ignition effects',
+      'fx.l4d': ': four styles mark every injection, so "it works" is never a guess.',
+      'fx.panelTitle': 'Scripts here',
+      'fx.panelOn': 'Enabled',
+      'fx.panelTotal': '3 total',
+      'how.eyebrow': 'Steps',
+      'how.h2': 'Four steps per iteration',
+      'how.p': 'From installing the extension to verifying in the page — no tool switching.',
+      'how.s1t': 'Install',
+      'how.s1d': 'Download the CRX from GitCode Releases and drop it onto chrome://extensions.',
+      'how.s2t': 'Import or create',
+      'how.s2d': 'Import a .user.js, paste source, or start from the bundled demo.',
+      'how.s3t': 'Edit and save',
+      'how.s3d': 'Visual metadata plus a code editor; saving hot reloads matching pages.',
+      'how.s4t': 'Toggle in page',
+      'how.s4d': 'Use the top-right overlay to switch scripts on or off and see status instantly.',
+      'kernel.eyebrow': 'How it works',
+      'kernel.h2': 'An in-house kernel, deliberately small',
+      'kernel.p': 'No third-party injection framework — registration, injection and storage stay inside the extension.',
+      'k1.t': 'No dynamic execution',
+      'k1.d': 'No eval or new Function; user code only runs through chrome.userScripts.',
+      'k2.t': 'MV3 native',
+      'k2.d': 'A service worker orchestrates registration, injection and sync for modern Chromium.',
+      'k3.t': 'Least privilege',
+      'k3.d': 'Only the permissions scripts need; scripts and settings live locally by default.',
+      'k4.t': 'Observable',
+      'k4.d': 'Logs and diagnostics capture key actions, so problems come with evidence.',
+      'kernel.note': 'or an equivalent Chromium build; Firefox and Safari are not supported.',
+      'install.eyebrow': 'Install steps',
+      'install.h2': 'Three steps to ignition',
+      'install.p': 'Download the latest CRX installer from the release page and drop it into Chrome.',
+      'install.s1t': 'Download the installer',
+      'install.s1d1': 'Get the latest',
+      'install.s1d2': 'package from GitCode Releases — or query the project update API for the current version.',
+      'install.s2t': 'Open extensions',
+      'install.s2d1': 'Visit',
+      'install.s2d2': 'and enable Developer mode at the top right.',
+      'install.s3t': 'Drop to install',
+      'install.s3d1': 'Drag the downloaded',
+      'install.s3d2': 'file onto the extensions page; allow user scripts in the extension details on first use.',
+      'install.note': 'Upgrading? Download the new package and drop it in again — your scripts and settings are kept.',
+      'install.cardLatest': '# Latest package',
+      'install.cardDownload': '# Download',
+      'faq.eyebrow': 'FAQ',
+      'faq.h2': 'Worth checking first',
+      'q1.q': 'How is it different from Tampermonkey?',
+      'q1.a': 'SkyMonkey uses a 100% in-house kernel focused on hot reload, in-page toggles and local data. It supports standard UserScript metadata, so existing .user.js files import directly.',
+      'q2.q': 'Why allow "user scripts" manually?',
+      'q2.a': 'Chrome requires enabling "Allow user scripts" on the extension details page; otherwise code cannot be injected. SkyMonkey shows a clear prompt when the permission is off.',
+      'q3.q': 'Why does disabling reload the page?',
+      'q3.a': 'Injected code cannot be safely retracted, so disabling reloads matching pages. Enabling supports hot injection and needs no refresh.',
+      'q4.q': 'Is my data uploaded?',
+      'q4.a': 'No. Scripts and settings stay in your browser by default. WebDAV sync uses a server you configure, transferring data directly between your device and your drive.',
+      'q5.q': 'Which browsers are supported?',
+      'q5.a': 'Chromium 120+ only (Chrome, Edge, etc.). Firefox and Safari are not supported.',
+      'q6.q': 'How do I update the extension?',
+      'q6.a': 'Download and install the new package, then click the refresh button on the extension card at chrome://extensions. The version always comes from package.json.',
+      'cta.h2': 'Make script management visible',
+      'cta.p': 'In-house kernel · No eval · Hot reload · Four injection effects',
+      'cta.b1': 'Explore features',
+      'cta.b2': 'Install guide',
+      'foot.copy': '© 2026 SkyMonkey · Current version v{ver}'
+    }
+  };
+
+  var LANG_KEY = 'sk-docs-lang';
+  var THEME_KEY = 'sk-docs-theme';
+  var nodes = document.querySelectorAll('[data-i18n]');
+  var APP_VERSION = '1.0.0';
+  var currentLang = 'zh';
+
+  function applyLang(lang) {
+    currentLang = lang;
+    var dict = I18N[lang] || I18N.zh;
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-i18n');
+      var value = dict[key];
+      if (typeof value === 'string') nodes[i].textContent = value.replace('{ver}', APP_VERSION);
+    }
+    var badge = document.getElementById('hero-version');
+    if (badge) badge.textContent = 'v' + APP_VERSION;
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+    document.title = dict['meta.title'];
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', dict['meta.desc']);
+
+    var buttons = document.querySelectorAll('.lang-btn');
+    for (var j = 0; j < buttons.length; j++) {
+      var isCurrent = buttons[j].getAttribute('data-lang') === lang;
+      buttons[j].setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+    }
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+  }
+
+  var initialLang = 'zh';
+  try { if (localStorage.getItem(LANG_KEY) === 'en') initialLang = 'en'; } catch (e) { /* ignore */ }
+  applyLang(initialLang);
+
+  // 版本号以 app.config.json 为准；file:// 直开时读取失败则沿用内嵌兜底值
+  try {
+    fetch('app.config.json', { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (cfg) {
+        if (!cfg) return;
+        if (cfg.version && cfg.version !== APP_VERSION) {
+          APP_VERSION = cfg.version;
+          applyLang(currentLang);
+        }
+        var releaseLink = document.getElementById('release-link');
+        if (releaseLink && cfg.update && cfg.update.releasePageBase) {
+          releaseLink.setAttribute('href', cfg.update.releasePageBase);
+        }
+        var releaseVer = document.getElementById('release-version');
+        if (releaseVer) releaseVer.textContent = 'v' + APP_VERSION;
+      })
+      .catch(function () { /* ignore */ });
+  } catch (e) { /* ignore */ }
+
+  document.querySelectorAll('.lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyLang(btn.getAttribute('data-lang'));
+    });
+  });
+
+  var themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
+    });
+  }
+
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (!nav) return;
+    if (window.scrollY > 8) nav.classList.add('is-scrolled');
+    else nav.classList.remove('is-scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+:root {
+  --sk-brand: #ff6b2c;
+  --sk-brand-hover: #ff824f;
+  --sk-accent: #ffc53d;
+  --sk-bg: #0e0b1a;
+  --sk-bg-2: #120e21;
+  --sk-surface: #161226;
+  --sk-surface-2: #1e1832;
+  --sk-surface-3: #251e3d;
+  --sk-border: #2c2444;
+  --sk-border-strong: #3a2f5c;
+  --sk-text: #f5f2ff;
+  --sk-text-2: #a79fc4;
+  --sk-text-3: #7b739a;
+  --sk-success: #35d07f;
+  --sk-warning: #ffb020;
+  --sk-danger: #ff4d5e;
+  --sk-info: #4d9bff;
+
+  --sk-radius-s: 8px;
+  --sk-radius-m: 12px;
+  --sk-radius-l: 16px;
+  --sk-radius-xl: 24px;
+
+  --sk-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sk-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  --sk-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sk-ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  --sk-font: Inter, 'HarmonyOS Sans', system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --sk-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, 'Courier New', monospace;
+
+  color-scheme: dark;
+}
+
+html[data-theme='light'] {
+  --sk-brand: #e85513;
+  --sk-brand-hover: #c9470c;
+  --sk-accent: #b87900;
+  --sk-bg: #f6f4fb;
+  --sk-bg-2: #efeaf9;
+  --sk-surface: #ffffff;
+  --sk-surface-2: #eeebf7;
+  --sk-surface-3: #e4dff2;
+  --sk-border: #ddd6ec;
+  --sk-border-strong: #c9c0e0;
+  --sk-text: #1a1428;
+  --sk-text-2: #6b6280;
+  --sk-text-3: #8f87a6;
+  --sk-success: #128a4c;
+  --sk-warning: #a86a00;
+  --sk-danger: #c42134;
+  --sk-info: #1f62c4;
+
+  --sk-shadow-1: 0 1px 2px rgba(26, 20, 40, 0.12);
+  --sk-shadow-2: 0 8px 24px rgba(26, 20, 40, 0.16);
+
+  color-scheme: light;
+}
+
+html[data-accent='gold'] {
+  --sk-brand: #ffc53d;
+  --sk-brand-hover: #ffd76a;
+  --sk-accent: #ff8a3d;
+}
+
+html[data-accent='violet'] {
+  --sk-brand: #9b7bff;
+  --sk-brand-hover: #b39bff;
+  --sk-accent: #ff6b2c;
+}
+
+html[data-theme='light'][data-accent='gold'] {
+  --sk-brand: #a87900;
+  --sk-brand-hover: #8f6500;
+}
+
+html[data-theme='light'][data-accent='violet'] {
+  --sk-brand: #6b4bd6;
+  --sk-brand-hover: #5437b8;
+}
+
+html[data-density='compact'] {
+  --sk-row-height: 36px;
+}
+
+html[data-density='comfortable'] {
+  --sk-row-height: 48px;
+}

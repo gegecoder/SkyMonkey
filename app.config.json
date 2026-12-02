@@ -1,0 +1,20 @@
+{
+  "name": "SkyMonkey",
+  "description": "SkyMonkey instant-feedback userscript manager",
+  "version": "1.0.0",
+  "companyName": "心歌",
+  "productIdentifier": "com.xinge.SkyMonkey",
+  "fileDescription": "SkyMonkey",
+  "copyright": "(c) 2026, 心歌",
+  "homepage": "https://gitcode.com/qq_23994787/SkyMonkey",
+  "comments": "SkyMonkey instant-feedback userscript manager",
+  "author": {
+    "name": "心歌",
+    "email": "eclipse8@qq.com",
+    "blog": "https://kevin.blog.csdn.net"
+  },
+  "update": {
+    "apiUrl": "https://api.gitcode.com/api/v5/repos/qq_23994787/SkyMonkey/releases/latest",
+    "releasePageBase": "https://gitcode.com/qq_23994787/SkyMonkey/releases/"
+  }
+}
