@@ -2,6 +2,7 @@ import { SCHEMA_VERSION } from '../shared/trash'
 import { APP_VERSION } from '../shared/constants'
 import type { Settings, SyncConflict, SyncReport } from '../shared/types'
 import { parseBackup } from '../shared/backup'
+import { parseMetadata } from '../shared/metadata'
 import { getSettings, patchSettings } from './settings-store'
 import { importScript, listScripts } from './scripts-repo'
 
@@ -58,6 +59,13 @@ function chunk(source: string): string[] {
   return out.length > 0 ? out : ['']
 }
 
+/** 脚本变短后遗留的分块键：不清理会一直占用 storage.sync 配额 */
+export function staleChunkKeys(uuid: string, prevChunks: number, nextChunks: number): string[] {
+  const stale: string[] = []
+  for (let i = Math.max(0, nextChunks); i < Math.max(0, prevChunks); i++) stale.push(`${SYNC_PREFIX}${uuid}:${i}`)
+  return stale
+}
+
 async function readRemoteScripts(): Promise<Map<string, { meta: RemoteMeta; source: string }>> {
   const out = new Map<string, { meta: RemoteMeta; source: string }>()
   let all: Record<string, unknown>
@@ -81,14 +89,17 @@ async function readRemoteScripts(): Promise<Map<string, { meta: RemoteMeta; sour
   return out
 }
 
-async function writeRemoteScript(record: {
-  uuid: string
-  source: string
-  enabled: boolean
-  updatedAt: number
-  sourceUrl?: string
-  meta: { name: string; version: string }
-}): Promise<void> {
+async function writeRemoteScript(
+  record: {
+    uuid: string
+    source: string
+    enabled: boolean
+    updatedAt: number
+    sourceUrl?: string
+    meta: { name: string; version: string }
+  },
+  prevChunks = 0,
+): Promise<void> {
   const parts = chunk(record.source)
   const items: Record<string, unknown> = {}
   parts.forEach((part, index) => {
@@ -104,7 +115,21 @@ async function writeRemoteScript(record: {
     chunks: parts.length,
   }
   items[`${SYNC_PREFIX}${record.uuid}:meta`] = meta
-  await chrome.storage.sync.set(items)
+  try {
+    await chrome.storage.sync.set(items)
+  } catch (err) {
+    throw new Error(
+      `浏览器同步写入失败：${err instanceof Error ? err.message : String(err)}（chrome.storage.sync 单项上限 8KB、总量 100KB，较大的脚本请改用 WebDAV 同步）`,
+    )
+  }
+  const stale = staleChunkKeys(record.uuid, prevChunks, parts.length)
+  if (stale.length > 0) {
+    try {
+      await chrome.storage.sync.remove(stale)
+    } catch {
+      /* 清理失败不影响本次同步结果 */
+    }
+  }
 }
 
 function conflictOf(local: { uuid: string; meta: { name: string }; updatedAt: number }, remote: RemoteMeta): SyncConflict {
@@ -142,12 +167,13 @@ export async function syncBrowserNow(): Promise<SyncReport> {
     }
     if (remoteNewer && item.source) {
       await importScript(item.source, {
+        uuid: record.uuid,
         enabled: item.meta.enabled,
         sourceUrl: item.meta.sourceUrl,
       })
       pulled++
     } else if (localNewer) {
-      await writeRemoteScript(record)
+      await writeRemoteScript(record, item.meta.chunks)
       pushed++
     }
   }
@@ -155,7 +181,7 @@ export async function syncBrowserNow(): Promise<SyncReport> {
   for (const [uuid, item] of remote) {
     if (local.some((record) => record.uuid === uuid)) continue
     if (!item.source) continue
-    await importScript(item.source, { enabled: item.meta.enabled, sourceUrl: item.meta.sourceUrl })
+    await importScript(item.source, { uuid, enabled: item.meta.enabled, sourceUrl: item.meta.sourceUrl })
     pulled++
   }
 
@@ -181,11 +207,11 @@ export async function resolveBrowserConflict(uuids: string[], choice: 'local' | 
     const item = remote.get(uuid)
     if (choice === 'local') {
       if (!record) continue
-      await writeRemoteScript(record)
+      await writeRemoteScript(record, item?.meta.chunks ?? 0)
       count++
     } else {
       if (!item || !item.source) continue
-      await importScript(item.source, { enabled: item.meta.enabled, sourceUrl: item.meta.sourceUrl })
+      await importScript(item.source, { uuid, enabled: item.meta.enabled, sourceUrl: item.meta.sourceUrl })
       count++
     }
   }
@@ -284,10 +310,22 @@ export async function syncWebdavNow(): Promise<SyncReport> {
         const local = await listScripts()
         for (const item of backup.scripts) {
           const remoteUpdatedAt = Number((item as { updatedAt?: number }).updatedAt) || 0
-          const existing = local.find((record) => record.source === item.source)
+          const remoteUuid = typeof item.uuid === 'string' ? item.uuid : ''
+          const remoteMeta = parseMetadata(String(item.source))
+          // 优先按 uuid 认定同一脚本，其次回退到 @name/@namespace，避免本地改动后被当成新脚本重复导入
+          const existing =
+            (remoteUuid ? local.find((record) => record.uuid === remoteUuid) : undefined) ??
+            local.find(
+              (record) =>
+                record.meta.namespace === remoteMeta.namespace && record.meta.name === remoteMeta.name,
+            )
           if (existing) {
             if (remoteUpdatedAt > existing.updatedAt + 1000) {
-              await importScript(String(item.source), { enabled: item.enabled, sourceUrl: item.sourceUrl })
+              await importScript(String(item.source), {
+                uuid: existing.uuid,
+                enabled: item.enabled,
+                sourceUrl: item.sourceUrl,
+              })
               pulled++
             } else if (existing.updatedAt > remoteUpdatedAt + 1000) {
               conflicts.push({

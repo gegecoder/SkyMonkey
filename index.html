@@ -1304,7 +1304,7 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="hero-badge"><span class="dot">✦</span><span id="hero-version">v1.0.0</span></span>
+      <span class="hero-badge"><span class="dot">✦</span><span id="hero-version">v1.0.1</span></span>
       <h1>
         <span data-i18n="hero.h1a">网页体验，</span><br />
         <span class="grad-text" data-i18n="hero.h1b">随心调整</span>
@@ -1680,7 +1680,7 @@
       <div class="code-card reveal">
         <div class="cc-bar"><i></i><i></i><i></i><span>GitCode Releases</span></div>
         <pre><span class="c-dim" data-i18n="install.cardLatest"># 最新安装包</span>
-SkyMonkey <span id="release-version">v1.0.0</span>
+SkyMonkey <span id="release-version">v1.0.1</span>
 
 <span class="c-dim" data-i18n="install.cardDownload"># 下载地址</span>
 <a class="cc-link" id="release-link" href="https://gitcode.com/qq_23994787/SkyMonkey/releases/" target="_blank" rel="noopener">gitcode.com/qq_23994787/SkyMonkey/releases</a></pre>
@@ -1701,10 +1701,6 @@ SkyMonkey <span id="release-version">v1.0.0</span>
 
     <div class="faq reveal">
       <details open>
-        <summary data-i18n="q1.q">和 Tampermonkey 有什么不同？</summary>
-        <p data-i18n="q1.a">SkyMonkey 使用 100% 自研内核，聚焦热重载、页面内即时启停与本地数据管理；同样支持标准 UserScript 元数据，可直接导入现有的 .user.js 文件。</p>
-      </details>
-      <details>
         <summary data-i18n="q2.q">为什么需要手动允许「用户脚本」？</summary>
         <p data-i18n="q2.a">Chrome 要求扩展在 chrome://extensions 的详情页中开启「允许用户脚本」，否则无法向页面注入代码。SkyMonkey 会在权限未开启时给出明确提示。</p>
       </details>
@@ -1755,7 +1751,7 @@ SkyMonkey <span id="release-version">v1.0.0</span>
       <a href="#install" data-i18n="nav.install">安装步骤</a>
       <a href="#faq" data-i18n="nav.faq">常见问题</a>
     </div>
-    <div><span data-i18n="foot.copy">© 2026 SkyMonkey · 当前版本 v1.0.0</span></div>
+    <div><span data-i18n="foot.copy">© 2026 SkyMonkey · 当前版本 v1.0.1</span></div>
   </div>
 </footer>
 
@@ -1881,8 +1877,6 @@ SkyMonkey <span id="release-version">v1.0.0</span>
       'install.cardDownload': '# 下载地址',
       'faq.eyebrow': '常见问题',
       'faq.h2': '你可能想先确认的事',
-      'q1.q': '和 Tampermonkey 有什么不同？',
-      'q1.a': 'SkyMonkey 使用 100% 自研内核，聚焦热重载、页面内即时启停与本地数据管理；同样支持标准 UserScript 元数据，可直接导入现有的 .user.js 文件。',
       'q2.q': '为什么需要手动允许「用户脚本」？',
       'q2.a': 'Chrome 要求扩展在 chrome://extensions 的详情页中开启「允许用户脚本」，否则无法向页面注入代码。SkyMonkey 会在权限未开启时给出明确提示。',
       'q3.q': '禁用脚本为什么要刷新页面？',
@@ -2016,8 +2010,6 @@ SkyMonkey <span id="release-version">v1.0.0</span>
       'install.cardDownload': '# Download',
       'faq.eyebrow': 'FAQ',
       'faq.h2': 'Worth checking first',
-      'q1.q': 'How is it different from Tampermonkey?',
-      'q1.a': 'SkyMonkey uses a 100% in-house kernel focused on hot reload, in-page toggles and local data. It supports standard UserScript metadata, so existing .user.js files import directly.',
       'q2.q': 'Why allow "user scripts" manually?',
       'q2.a': 'Chrome requires enabling "Allow user scripts" on the extension details page; otherwise code cannot be injected. SkyMonkey shows a clear prompt when the permission is off.',
       'q3.q': 'Why does disabling reload the page?',
@@ -2039,7 +2031,7 @@ SkyMonkey <span id="release-version">v1.0.0</span>
   var LANG_KEY = 'sk-docs-lang';
   var THEME_KEY = 'sk-docs-theme';
   var nodes = document.querySelectorAll('[data-i18n]');
-  var APP_VERSION = '1.0.0';
+  var APP_VERSION = '1.0.1';
   var currentLang = 'zh';
 
   function applyLang(lang) {

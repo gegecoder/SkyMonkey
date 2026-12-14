@@ -17,7 +17,7 @@ import {
 } from './sync'
 import {
   getLastSyncReport,
-  injectInto,
+  injectRecord,
   syncRegistrations,
 } from './inject'
 import {
@@ -105,7 +105,7 @@ async function enableRecordsHot(records: ScriptRecord[]): Promise<{ injected: nu
       if (matched.length === 0) continue
       let needReload = false
       for (const record of matched) {
-        if (await injectInto(tab.id, record.uuid)) injected++
+        if (await injectRecord(tab.id, record)) injected++
         else needReload = true
       }
       if (needReload) {
@@ -416,7 +416,7 @@ export async function dispatch(method: string, payload: any, ctx: DispatchContex
       if (!tab?.id || !tab.url || !scriptMatches(record.meta, tab.url)) {
         return { applied: false, reason: 'nomatch' as const }
       }
-      const applied = await injectInto(tab.id, uuid)
+      const applied = await injectRecord(tab.id, record)
       return { applied, reason: applied ? undefined : ('failed' as const) }
     }
 

@@ -15,6 +15,10 @@ const MATCH_RE = /^(\*|https?|file|ftp):\/\/([^/]*)(\/.*)$/
 
 const regexCache = new Map<string, RegExp | null>()
 
+/** 规则编译结果缓存：列表 / 面板 / 热注入会反复对同一批脚本求匹配 */
+const rulesCache = new Map<string, CompiledRules>()
+const RULES_CACHE_LIMIT = 200
+
 function escapeRegex(input: string): string {
   return input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
@@ -60,7 +64,8 @@ export function compileMatchPattern(pattern: string): { regex: RegExp; chrome: s
   if (schemeRaw === 'file') {
     if (hostRaw !== '' && hostRaw !== '*') return null
     const pathRegex = escapeRegex(pathRaw).replace(/\\\*/g, '.*')
-    const regex = new RegExp(`^file:\\/\\/${pathRegex}$`)
+    // Chrome 的 match pattern 不比较 hash，运行时同样忽略
+    const regex = new RegExp(`^file:\\/\\/${pathRegex}(?:#.*)?$`)
     return { regex, chrome: `file://${pathRaw}` }
   }
 
@@ -84,11 +89,12 @@ export function compileMatchPattern(pattern: string): { regex: RegExp; chrome: s
   }
 
   const pathRegex = escapeRegex(pathRaw).replace(/\\\*/g, '.*')
-  const regex = new RegExp(`^${schemeRegex}:\\/\\/${hostRegex}(?::\\d+)?${pathRegex}$`)
+  const regex = new RegExp(`^${schemeRegex}:\\/\\/${hostRegex}(?::\\d+)?${pathRegex}(?:#.*)?$`)
 
+  // Chrome 的 match pattern 不支持端口，带端口的规则剥离端口后注册，端口约束交由运行时正则
   const chrome =
     chromeHost && !pathRaw.includes('?')
-      ? `${schemeRaw === '*' ? '*' : schemeRaw}://${chromeHost}${pathRaw}`
+      ? `${schemeRaw === '*' ? '*' : schemeRaw}://${chromeHost.replace(/:\d+$/, '')}${pathRaw}`
       : ''
   return { regex, chrome }
 }
@@ -130,12 +136,21 @@ function inferChromeMatches(includes: string[]): string[] {
     if (!host) continue
     const chromeHost = host.startsWith('*.') ? host : host.includes('*') ? null : host
     if (!chromeHost) continue
-    out.push(`${scheme === '*' ? '*' : scheme}://${chromeHost}/*`)
+    out.push(`${scheme === '*' ? '*' : scheme}://${chromeHost.replace(/:\d+$/, '')}/*`)
   }
   return out
 }
 
 export function compileUrlRules(meta: Pick<ScriptMeta, 'matches' | 'includes' | 'excludes'>): CompiledRules {
+  const cacheKey = [meta.matches.join('\u0001'), meta.includes.join('\u0001'), meta.excludes.join('\u0001')].join('\u0002')
+  const cached = rulesCache.get(cacheKey)
+  if (cached) {
+    // 命中即前移，保持近似的 LRU 顺序
+    rulesCache.delete(cacheKey)
+    rulesCache.set(cacheKey, cached)
+    return cached
+  }
+
   const include: RegExp[] = []
   const exclude: RegExp[] = []
   const chromeMatches: string[] = []
@@ -178,7 +193,13 @@ export function compileUrlRules(meta: Pick<ScriptMeta, 'matches' | 'includes' | 
     else chromeMatches.push('<all_urls>')
   }
 
-  return { include, exclude, chromeMatches, excludeMatches, unsupported }
+  const rules: CompiledRules = { include, exclude, chromeMatches, excludeMatches, unsupported }
+  if (rulesCache.size >= RULES_CACHE_LIMIT) {
+    const oldest = rulesCache.keys().next()
+    if (!oldest.done) rulesCache.delete(oldest.value)
+  }
+  rulesCache.set(cacheKey, rules)
+  return rules
 }
 
 export function matchUrl(rules: Pick<CompiledRules, 'include' | 'exclude'>, url: string): boolean {
@@ -189,4 +210,13 @@ export function matchUrl(rules: Pick<CompiledRules, 'include' | 'exclude'>, url:
 
 export function scriptMatches(meta: Pick<ScriptMeta, 'matches' | 'includes' | 'excludes'>, url: string): boolean {
   return matchUrl(compileUrlRules(meta), url)
+}
+
+/** 判断 URL 是否命中 Chrome match pattern 列表（无法解析的模式一律忽略） */
+export function matchesChromePatterns(patterns: string[], url: string): boolean {
+  for (const pattern of patterns) {
+    const compiled = compileMatchPattern(pattern)
+    if (compiled && compiled.regex.test(url)) return true
+  }
+  return false
 }

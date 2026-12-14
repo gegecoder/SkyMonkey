@@ -268,7 +268,7 @@ export function skyPrelude(cfg: PreludeConfig): void {
     })
   }
 
-  function writeLocalValue(key: string, value: any): void {
+  function writeLocalValue(key: string, value: any): Promise<void> {
     const had = valueKeys.has(key)
     const oldValue = had ? values[key] : undefined
     deletedKeys.delete(key)
@@ -283,10 +283,11 @@ export function skyPrelude(cfg: PreludeConfig): void {
       dirtyKeys.add(key)
     }
     dispatchChange(key, oldValue, value, false)
-    request('values.set', { key, value: safeStringify(value) }).catch(reportError)
+    // 返回落库结果：GM.setValue 需要等内核确认写入后再 resolve（与 Tampermonkey 语义一致）
+    return request('values.set', { key, value: safeStringify(value) }).then(() => undefined)
   }
 
-  function deleteLocalValue(key: string): void {
+  function deleteLocalValue(key: string): Promise<void> {
     const had = valueKeys.has(key)
     const oldValue = had ? values[key] : undefined
     delete values[key]
@@ -294,7 +295,7 @@ export function skyPrelude(cfg: PreludeConfig): void {
     dirtyKeys.delete(key)
     deletedKeys.add(key)
     if (had) dispatchChange(key, oldValue, undefined, false)
-    request('values.delete', { key }).catch(reportError)
+    return request('values.delete', { key }).then(() => undefined)
   }
 
   function addStyle(css: string): HTMLStyleElement {
@@ -569,20 +570,20 @@ export function skyPrelude(cfg: PreludeConfig): void {
       })
     },
     setValue(key: string, value: any): Promise<void> {
-      writeLocalValue(key, value)
-      return Promise.resolve()
+      return writeLocalValue(key, value)
     },
     setValues(entries: Record<string, any>): Promise<void> {
-      for (const key of Object.keys(entries || {})) writeLocalValue(key, entries[key])
-      return Promise.resolve()
+      const jobs: Promise<void>[] = []
+      for (const key of Object.keys(entries || {})) jobs.push(writeLocalValue(key, entries[key]))
+      return Promise.all(jobs).then(() => undefined)
     },
     deleteValue(key: string): Promise<void> {
-      deleteLocalValue(key)
-      return Promise.resolve()
+      return deleteLocalValue(key)
     },
     deleteValues(keys: string[]): Promise<void> {
-      for (const key of keys || []) deleteLocalValue(key)
-      return Promise.resolve()
+      const jobs: Promise<void>[] = []
+      for (const key of keys || []) jobs.push(deleteLocalValue(key))
+      return Promise.all(jobs).then(() => undefined)
     },
     listValues(): Promise<string[]> {
       return request('values.list', {}).then((stored: any) => {
@@ -657,8 +658,12 @@ export function skyPrelude(cfg: PreludeConfig): void {
   g.unsafeWindow = g
 
   g.GM_getValue = (key: string, defaultValue?: any): any => readLocalValue(key, defaultValue)
-  g.GM_setValue = (key: string, value: any): void => writeLocalValue(key, value)
-  g.GM_deleteValue = (key: string): void => deleteLocalValue(key)
+  g.GM_setValue = (key: string, value: any): void => {
+    void writeLocalValue(key, value).catch(reportError)
+  }
+  g.GM_deleteValue = (key: string): void => {
+    void deleteLocalValue(key).catch(reportError)
+  }
   g.GM_listValues = (): string[] => Array.from(valueKeys)
   g.GM_addValueChangeListener = (cb: any): number => GM.addValueChangeListener(cb)
   g.GM_removeValueChangeListener = (id: number): void => GM.removeValueChangeListener(id)

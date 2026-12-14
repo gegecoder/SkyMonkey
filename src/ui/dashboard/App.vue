@@ -707,6 +707,8 @@ import { rpc } from '../lib/rpc'
 import { useAppStore } from '../lib/store'
 import { useI18n } from '../lib/i18n'
 import { iconInitial, iconStyle, relativeTime, urlHosts } from '../lib/format'
+import { useScriptsView, type ScriptsFilter, type ScriptsSortDir, type ScriptsSortKey, type ScriptsStateFilter } from './use-scripts-view'
+import { filterSettingSections, hasSettingHit } from './settings-sections'
 import { DEFAULT_SETTINGS } from '@/shared/settings'
 import { LOCALES } from '@/shared/i18n'
 import { APP_VERSION } from '@/shared/constants'
@@ -717,19 +719,19 @@ const ScriptDetail = defineAsyncComponent(() => import('./ScriptDetail.vue'))
 
 type View = 'scripts' | 'settings' | 'tools' | 'about'
 type ViewMode = 'list' | 'card'
-type SortKey = 'name' | 'version' | 'updatedAt' | 'state'
+type SortKey = ScriptsSortKey
 type PaletteAction = { type: 'script' | 'command'; value: string }
 
 const store = useAppStore()
 const { t, locale } = useI18n()
 
 const view = ref<View>('scripts')
-const filter = ref<'all' | 'deleted'>('all')
+const filter = ref<ScriptsFilter>('all')
 const search = ref('')
-const stateFilter = ref<'' | 'enabled' | 'disabled'>('')
+const stateFilter = ref<ScriptsStateFilter>('')
 const viewMode = ref<ViewMode>('list')
-const sortKey = ref<SortKey>('updatedAt')
-const sortDir = ref<'asc' | 'desc'>('desc')
+const sortKey = ref<ScriptsSortKey>('updatedAt')
+const sortDir = ref<ScriptsSortDir>('desc')
 const selected = ref<string[]>([])
 let lastSelectedIndex = -1
 const allScripts = ref<ScriptSummary[]>([])
@@ -766,79 +768,10 @@ const syncReportText = computed(() => (syncReport.value ? JSON.stringify(syncRep
 const aliveCount = computed(() => allScripts.value.filter((s) => !s.deletedAt).length)
 const deletedCount = computed(() => allScripts.value.filter((s) => !!s.deletedAt).length)
 
-const settingSections = [
-  {
-    id: 'sec-appearance',
-    label: 'settings.appearance',
-    keys: ['界面外观', '外观', 'appearance', '主题', 'theme', '强调', 'accent', '语言', 'locale', 'language', '浮层', 'panel'],
-  },
-  {
-    id: 'sec-injection',
-    label: 'settings.injection',
-    keys: ['注入模式', '注入', 'injection', 'iframe', '沙箱', '高级', 'advanced'],
-  },
-  { id: 'sec-fx', label: 'settings.fx', keys: ['注入动画', '窜天猴', '动效', 'fx', '音效', 'sound', '点火', '位置', 'ignite', '重放', 'replay'] },
-  { id: 'sec-data', label: 'settings.data', keys: ['其他设置', '数据', '回收站', '保留', 'data', 'retention'] },
-]
+const visibleSettingSections = computed(() => filterSettingSections(settingsQuery.value))
+const noSettingHit = computed(() => settingsQuery.value.trim() !== '' && !hasSettingHit(settingsQuery.value))
 
-const visibleSettingSections = computed(() => {
-  const q = settingsQuery.value.trim().toLowerCase()
-  if (!q) return settingSections
-  return settingSections.filter((section) => section.keys.some((key) => key.toLowerCase().includes(q)))
-})
-
-const noSettingHit = computed(() => {
-  const q = settingsQuery.value.trim().toLowerCase()
-  if (!q) return false
-  return !settingSections.some((section) => section.keys.some((key) => key.toLowerCase().includes(q)))
-})
-
-function stateWeight(state: string): number {
-  const weights: Record<string, number> = { error: 0, running: 1, enabled: 2, disabled: 3 }
-  return weights[state] ?? 4
-}
-
-function compareVersion(a: string, b: string): number {
-  const pa = a.split(/[.-]/).map((x) => Number.parseInt(x, 10) || 0)
-  const pb = b.split(/[.-]/).map((x) => Number.parseInt(x, 10) || 0)
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const x = pa[i] ?? 0
-    const y = pb[i] ?? 0
-    if (x !== y) return x > y ? 1 : -1
-  }
-  return 0
-}
-
-const scripts = computed(() => {
-  const keyword = search.value.trim().toLowerCase()
-  const list = allScripts.value.filter((script) => {
-    if (filter.value === 'deleted') {
-      if (!script.deletedAt) return false
-    } else {
-      if (script.deletedAt) return false
-      if (stateFilter.value && script.enabled !== (stateFilter.value === 'enabled')) return false
-    }
-    if (stateFilter.value && script.enabled !== (stateFilter.value === 'enabled')) return false
-    if (!keyword) return true
-    const haystack = [
-      script.name,
-      script.description ?? '',
-      script.author ?? '',
-      ...script.matches,
-      ...script.tags,
-    ]
-    return haystack.some((item) => item.toLowerCase().includes(keyword))
-  })
-  const dir = sortDir.value === 'asc' ? 1 : -1
-  return list.sort((a, b) => {
-    let result = 0
-    if (sortKey.value === 'name') result = a.name.localeCompare(b.name, locale.value)
-    else if (sortKey.value === 'version') result = compareVersion(a.version, b.version)
-    else if (sortKey.value === 'state') result = stateWeight(a.state) - stateWeight(b.state)
-    else result = a.updatedAt - b.updatedAt
-    return result * dir
-  })
-})
+const scripts = useScriptsView(allScripts, filter, stateFilter, search, sortKey, sortDir, locale)
 
 const allSelected = computed(() => scripts.value.length > 0 && scripts.value.every((s) => selected.value.includes(s.uuid)))
 const visibleLogs = computed(() =>

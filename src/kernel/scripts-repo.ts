@@ -375,6 +375,8 @@ export interface ImportOptions {
   sourceUrl?: string
   enabled?: boolean
   order?: number
+  /** 优先按 uuid 命中同一脚本（同步场景，避免改名后产生重复记录） */
+  uuid?: string
 }
 
 function pushHistory(record: ScriptRecord, limit = HISTORY_LIMIT): ScriptVersion[] {
@@ -422,7 +424,9 @@ export async function importScript(source: string, options: ImportOptions = {}):
   const meta = parseMetadata(source)
   const all = await listScripts({ includeDeleted: true })
   const key = metaKey({ meta })
-  const existing = all.find((s) => metaKey(s) === key && !s.deletedAt)
+  const existing =
+    (options.uuid ? all.find((s) => s.uuid === options.uuid && !s.deletedAt) : undefined) ??
+    all.find((s) => metaKey(s) === key && !s.deletedAt)
   const now = Date.now()
 
   if (existing) {

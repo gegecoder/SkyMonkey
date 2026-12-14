@@ -1,6 +1,7 @@
 import { PORT_GM_PREFIX } from '../shared/constants'
 import type { RpcRequest } from '../shared/rpc'
 import { fail, isRequest, makeError, ok, toSkError } from '../shared/rpc'
+import { matchesChromePatterns } from '../shared/match'
 import { emitEvent } from './events'
 import { addLog } from './logs'
 import { getSettings } from './settings-store'
@@ -14,6 +15,10 @@ interface GmConnection {
   uuid: string
   tabId?: number
   frameId?: number
+  /** 发起连接的文档地址，用于校验 uuid 与页面是否匹配 */
+  url?: string
+  /** 校验结果缓存，每个连接只算一次 */
+  verified?: Promise<boolean>
 }
 
 const connections = new Set<GmConnection>()
@@ -67,6 +72,46 @@ async function writeTabStore(store: Record<string, Record<string, unknown>>): Pr
 function requireTab(uuid: string, tabId?: number): number {
   if (tabId === undefined) throw makeError('NO_PERMISSION', `脚本 ${uuid} 无法获取标签页上下文`)
   return tabId
+}
+
+/** 已注册脚本的匹配规则缓存：getScripts() 会带上源码，按秒级缓存避免每页重复拉取 */
+let registrationCache: { at: number; map: Map<string, { matches: string[]; excludeMatches: string[] }> } | null = null
+
+async function registrationOf(uuid: string): Promise<{ matches: string[]; excludeMatches: string[] } | null> {
+  const now = Date.now()
+  if (!registrationCache || now - registrationCache.at > 5000) {
+    try {
+      const list = await chrome.userScripts.getScripts()
+      const map = new Map<string, { matches: string[]; excludeMatches: string[] }>()
+      for (const item of list) {
+        map.set(item.id, { matches: item.matches ?? [], excludeMatches: item.excludeMatches ?? [] })
+      }
+      registrationCache = { at: now, map }
+    } catch {
+      registrationCache = null
+      return null
+    }
+  }
+  return registrationCache.map.get(`sk-${uuid}`) ?? null
+}
+
+/**
+ * 校验调用方声明的 uuid 是否真的属于当前页面：
+ * 任意注入脚本都能自造端口名，不校验就能读写其他脚本的 GM 值。
+ * 无法判定时（无 userScripts、无地址、未注册）一律放行，避免误伤合法脚本。
+ */
+async function verifySender(uuid: string, url?: string): Promise<boolean> {
+  if (!url) return true
+  const registration = await registrationOf(uuid)
+  if (!registration || registration.matches.length === 0) return true
+  if (!matchesChromePatterns(registration.matches, url)) return false
+  return !matchesChromePatterns(registration.excludeMatches, url)
+}
+
+/** 连接级校验：每个端口只计算一次 */
+async function verifyConnection(conn: GmConnection): Promise<boolean> {
+  if (!conn.verified) conn.verified = verifySender(conn.uuid, conn.url)
+  return conn.verified
 }
 
 async function dispatchGm(
@@ -226,6 +271,7 @@ export function handleUserScriptConnect(port: chrome.Port): void {
     uuid,
     tabId: port.sender?.tab?.id,
     frameId: port.sender?.frameId,
+    url: port.sender?.url,
   }
   connections.add(conn)
 
@@ -238,6 +284,9 @@ export function handleUserScriptConnect(port: chrome.Port): void {
 
 async function handleBridgeRequest(conn: GmConnection, message: RpcRequest): Promise<void> {
   try {
+    if (!(await verifyConnection(conn))) {
+      throw makeError('NO_PERMISSION', `脚本 ${conn.uuid} 与当前页面不匹配，已拒绝 GM 调用`)
+    }
     const data = await dispatchGm(conn.uuid, conn.tabId, message.method, message.payload)
     if (message.method === 'values.set' || message.method === 'values.delete') {
       notifyValueChange(
@@ -275,6 +324,9 @@ export function handleUserScriptMessage(
   if (req.kind !== 'req' || !req.uuid) return false
   void (async () => {
     try {
+      if (!(await verifySender(req.uuid as string, sender.url))) {
+        throw makeError('NO_PERMISSION', `脚本 ${req.uuid} 与当前页面不匹配，已拒绝 GM 调用`)
+      }
       const data = await dispatchGm(req.uuid as string, sender.tab?.id, req.method, req.payload)
       sendResponse({ kind: 'res', id: req.id, ok: true, data })
     } catch (err) {

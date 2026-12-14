@@ -1,7 +1,7 @@
 {
   "name": "SkyMonkey",
   "description": "SkyMonkey instant-feedback userscript manager",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "companyName": "心歌",
   "productIdentifier": "com.xinge.SkyMonkey",
   "fileDescription": "SkyMonkey",

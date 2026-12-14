@@ -1,12 +1,14 @@
 {
   "name": "skymonkey",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "SkyMonkey instant-feedback userscript manager",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "node scripts/build.mjs",
+    "build:store": "node scripts/build.mjs --store",
+    "pack:store": "node scripts/build.mjs --store && node scripts/pack.mjs",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"

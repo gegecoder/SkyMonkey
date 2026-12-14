@@ -244,7 +244,8 @@ async function buildWithCache(
   return built
 }
 
-async function readHashes(): Promise<Record<string, string>> {  try {
+async function readHashes(): Promise<Record<string, string>> {
+  try {
     const data = await chrome.storage.local.get(HASH_KEY)
     const raw = data[HASH_KEY]
     return raw && typeof raw === 'object' ? (raw as Record<string, string>) : {}
@@ -399,14 +400,13 @@ export function syncRegistrations(): Promise<SyncReport> {
 }
 
 /** 在指定标签页立即注入（Chrome 135+），失败返回 false 由调用方提示刷新 */
-export async function injectInto(tabId: number, uuid: string): Promise<boolean> {
+export async function injectRecord(tabId: number, record: ScriptRecord): Promise<boolean> {
+  if (!record.enabled) return false
   const caps = getCapabilities()
   if (!caps.userScripts || !caps.execute) return false
 
-  const record = (await listScripts()).find((s) => s.uuid === uuid)
-  if (!record || !record.enabled) return false
   const settings = await getSettings()
-  const built = await buildRegistration(record, settings, caps)
+  const built = await buildWithCache(record, settings, caps)
   if (!built) return false
 
   try {
